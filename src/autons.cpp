@@ -427,7 +427,16 @@ void my_test() {
   chassis.pid_drive_set(5_in, 80, true);
   chassis.pid_wait();
 }
-
+void for_skills(){
+  chassis.odom_xyt_set(-13.608_in, -165.776_in, 0_deg);
+  chassis.drive_brake_set(MOTOR_BRAKE_HOLD);
+  // Drive to first goal and pass through -13.81,-133.711  with slew
+  chassis.pid_odom_set({{{-13.811_in, -133.711_in}, fwd, DRIVE_SPEED},
+                        {{-34.088_in, -115.676_in}, fwd, DRIVE_SPEED}},
+                       true);
+  chassis.pid_wait();
+  
+}
 namespace {
 // Move to a path's start using the CURRENT odometry position, then face along
 // that path. Coordinates use centimeters; EZ converts the unit literals.

@@ -36,7 +36,7 @@ void initialize() {
   claw.set_encoder_units(pros::E_MOTOR_ENCODER_DEGREES);
   claw.tare_position();
   claw.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD); // Set the claw to hold its position when no power is applied
-  lift.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD); // Set the lift to hold its position when no power is applied
+  lift.set_brake_mode_all(pros::E_MOTOR_BRAKE_BRAKE); // Set the lift to hold its position when no power is applied
   // Look at your horizontal tracking wheel and decide if it's in front of the midline of your robot or behind it
   //  - change `back` to `front` if the tracking wheel is in front of the midline
   //  - ignore this if you aren't using a horizontal tracker
@@ -77,7 +77,8 @@ void initialize() {
       {"My Forward\n\nForward 19 inches back 9 inches", my_forward},
       {"My Forward\n\nForward Left taggled", my_leftGoal},
       {"My Forward\n\nForward Right taggled", my_rightGoal},
-      {"My Forward\n\nt1", my_test},      
+      {"My Forward\n\nt1", my_test},
+      {"Skill test", for_skills},
       {"Skills Starts\n\nVisit path starts 1, 2, 3. Begin at (-9.893, -169.491) cm, face 0 deg.", skills_start_points},
   });
 
@@ -88,7 +89,6 @@ void initialize() {
 }
 // Initialize lift zero position
 void zeroLift() {
-  lift.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
   lift.set_encoder_units_all(pros::E_MOTOR_ENCODER_DEGREES);
 
   // Reverse at 100% speed: 100 RPM for red, 200 for green, 600 for blue.
